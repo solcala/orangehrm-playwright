@@ -5,16 +5,13 @@ on:
     branches: [main]
   push:
     branches: [main]
-  schedule:
-    # Nightly full regression at 03:00 UTC.
-    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 # PR runs share a group per branch, so a new push cancels the superseded run.
-# Push, nightly and manual runs get their own group (run_id), so none is cancelled or replaced while queued.
+# Push and manual runs get their own group (run_id), so none is cancelled or replaced while queued.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -75,7 +72,7 @@ jobs:
           path: test-results/
           retention-days: 14
 
-      # main only (push, nightly, manual): the report becomes the GitHub Pages site. PR runs keep the artifact only.
+      # main only (push, manual): the report becomes the GitHub Pages site. PR runs keep the artifact only.
       - name: Upload report for GitHub Pages
         id: pages-upload
         uses: actions/upload-pages-artifact@v5
