@@ -36,7 +36,7 @@ cp .env.example .env                     # credentials / base URL
 **pre-push** runs typecheck, ESLint and the `@smoke` tests on Chromium.
 
 CI runs typecheck, ESLint, the Prettier check, markdown lint and the full suite in the official Playwright Docker
-image on every PR, push to `main`, nightly and on demand.
+image on every PR, push to `main`, and on demand.
 
 ## Layout
 
